@@ -1,30 +1,18 @@
-import {
-  auth,
-  clerkMiddleware,
-  createRouteMatcher,
-} from "@clerk/nextjs/server";
+import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
-// const isProtectRoute = createRouteMatcher([
-//   "/checkout",
-//   "/orders",
-//   "/orders/[id]",
-//   "/checkout/success",
-// ]);
-
-// export default clerkMiddleware(async (auth, req) => {
-//   if (isProtectRoute(req)) await auth.protect();
-// });
-// tao protected list
-const isProtectRoute = createRouteMatcher([
+const isProtectedRoute = createRouteMatcher([
   "/checkout",
   "/orders",
   "/orders/[id]",
   "/checkout/success",
 ]);
-// check protect route list
+
 export default clerkMiddleware(async (auth, req) => {
-  if (isProtectRoute(req)) await auth.protect();
+  if (isProtectedRoute(req)) {
+    await auth.protect();
+  }
 });
+
 export const config = {
   matcher: [
     // Skip Next.js internals and all static files, unless found in search params
