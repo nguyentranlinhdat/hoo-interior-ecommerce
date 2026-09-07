@@ -311,7 +311,7 @@ export default function ProductFilters({ categories }: ProductFilterProps) {
           // luu y KHÔNG update URL ở đây Vì: Kéo 1 lần → chạy 100 lần → lag + spam router
           // flow Kéo slider → UI thay đổi (onValueChange), Thả chuột → update URL (onValueCommit)
           onValueChange={(value) => setPriceRange(value as [number, number])} //Type Assertion (ép kiểu)
-          onValueCommitted={(value) => {
+          onValueCommit={(value) => {
             const [min, max] = value as number[];
 
             updateParams({

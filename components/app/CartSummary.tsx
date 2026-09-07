@@ -35,8 +35,8 @@ export function CartSummary({ hasStockIssues = false }: CartSummaryProps) {
             Resolve stock issues to checkout
           </Button>
         ) : (
-          <Button className="w-full">
-            <Link href="/checkout" onClick={() => closeCart}>
+          <Button asChild className="w-full">
+            <Link href="/checkout" onClick={closeCart}>
               Checkout
             </Link>
           </Button>
@@ -45,7 +45,7 @@ export function CartSummary({ hasStockIssues = false }: CartSummaryProps) {
       <div className="mt-2 text-center">
         <Link
           href="/"
-          className="text-sm text-zinc-500 dart:ext-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+          className="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
         >
           Continue Shopping →
         </Link>
